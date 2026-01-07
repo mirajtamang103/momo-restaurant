@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Menu
+{% endblock title %}
+
+{% block content %}
+
+<div class="gallery_section layout_padding">
+   <div class="container">
+      <div class="row">
+         <div class="col-sm-12">
+            <h1 class="gallery_taital">Our Menu</h1>
+            <p class="gallery_text">
+               <span style="color:red">Our menu is more than just momos</span><br>
+               With a variety of dishes to cater to all tastes and preferences.
+            </p>
+         </div>
+      </div>
+
+      <div>
+         <h2 class="text-center">Scan the QR code</h2>
+         <div class="text-center mb-5">
+            <img src="{% static 'images/Qr.png' %}" alt="QR Code" class="img-fluid" style="max-width: 200px;">
+         </div>
+      </div>
+
+      {% for item in category_momos %}
+      <div class="menu-item row align-items-center mb-5">
+         {% if forloop.counter|divisibleby:2 %}
+            <div class="col-md-6 order-md-2">
+               <img src="{{ item.momo.image.url }}" alt="{{ item.momo.name }}" class="img-fluid rounded shadow">
+            </div>
+            <div class="col-md-6 order-md-1 text-end">
+               <h3>{{ item.category.title }}</h3>
+               <p><strong>{{ item.momo.name }}</strong></p>
+               <p class="card-price">रु {{ item.momo.price }}</p>
+            </div>
+         {% else %}
+            <div class="col-md-6">
+               <img src="{{ item.momo.image.url }}" alt="{{ item.momo.name }}" class="img-fluid rounded shadow">
+            </div>
+            <div class="col-md-6 text-start">
+               <h3>{{ item.category.title }}</h3>
+               <p><strong>{{ item.momo.name }}</strong></p>
+               <p class="card-price">रु {{ item.momo.price }}</p>
+            </div>
+         {% endif %}
+      </div>
+      {% endfor %}
+
+      <div class="seemore_bt text-center"><a href="#">See More</a></div>
+   </div>
+</div>
+
+<style>
+   .card-price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #d32f2f;
+   }
+   .menu-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+   }
+</style>
+
+{% endblock content %}
